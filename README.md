@@ -1,0 +1,63 @@
+# Commercial Sales & Regional Territory Analytics Pipeline in Databricks
+
+An end-to-end data engineering and business intelligence project built in **Databricks SQL** using the **Medallion Architecture** (`Bronze` → `Silver` → `Gold` → `Unity Catalog Metric Views` → `AI/BI Dashboard`). 
+
+This pipeline models **12 months** of commercial sales performance across **24 products**, **6 sales reps**, **2 sales managers**, and **6 global sales regions**, tracking actual revenue against multi-level quota targets (Rep, Manager, and Company) alongside a 4-quadrant product portfolio matrix.
+
+---
+
+## 🏗️ Architecture & Data Flow
+
+```mermaid
+flowchart LR
+    A[(Raw Sales, Product & Quota Logs)] --> B[workspace.sales_bronze<br/>Raw Ingestion + Audit]
+    B --> C[workspace.sales_silver<br/>Star Schema: Fact & 3 Dims]
+    C --> D[workspace.sales_gold<br/>Territory Rollups & Product Matrix]
+    D --> E[workspace.sales_gold.territory_kpi_metrics<br/>Unity Catalog Metric View]
+    E --> F[Databricks AI/BI Dashboard]
+```
+
+---
+
+## 📂 Repository Structure
+
+| Script | Layer / Purpose | Description |
+| :--- | :--- | :--- |
+| `01_bronze_sales_ingestion.sql` | **Bronze Layer** (`workspace.sales_bronze`) | Creates schemas and ingests raw 12-month sales transactions (including duplicate IDs and null discounts for quality testing), product catalog, and rep quota targets. |
+| `02_silver_star_schema.sql` | **Silver Layer** (`workspace.sales_silver`) | Standardizes text, replaces null discounts, deduplicates orders via `ROW_NUMBER()`, and builds a clean Star Schema (`dim_date`, `dim_product`, `dim_sales_team`, `fact_sales`). |
+| `03_gold_sales_marts.sql` | **Gold Layer** (`workspace.sales_gold`) | Builds grain-aligned monthly territory performance tables (with Rep, Manager, and Company targets) and a 24-product quadrant classification matrix. |
+| `04_semantic_bi_views.sql` | **Semantic & BI Layer** (`workspace.sales_gold`) | Defines the governed **Unity Catalog Metric View** (`territory_kpi_metrics`) and executive scorecard view (`vw_bi_rep_manager_scorecard`) for BI consumption. |
+
+---
+
+## 📊 Key Metrics & AI/BI Dashboard Visuals
+
+* **Executive KPI Counters:** Tracks **Total Annual Revenue**, **Total Annual Sales Target**, **Quota Attainment (%)**, and **Gross Margin (%)** dynamically across filters.
+* **12-Month Manager Performance Trend (Bar Chart):** Compares monthly revenue across all 12 months (`2026-01` to `2026-12`) grouped by **Sales Manager**.
+* **Regional & Rep Target Attainment (Grouped Bar Chart):** Contrasts **Actual Revenue** side-by-side against **Sales Targets** across all **6 sales regions** and **6 sales reps**.
+* **24-Product Portfolio Matrix (Scatter Plot):** Plots **Total Units Sold** vs. **Realized Unit Profit** across all **24 products**, color-coded into *Stars*, *Cash Cows*, *Question Marks*, and *Dogs*.
+* **Rep & Manager Quota Scorecard (Table):** Provides a granular breakdown of orders, units, revenue, target variance, and quota attainment per rep and manager.
+
+---
+
+## 📸 Dashboard Preview
+
+> <img width="1641" height="689" alt="SPO1" src="https://github.com/user-attachments/assets/eb5571e3-3945-43ed-b14f-ca6b331f7cc9" />
+> <img width="1646" height="652" alt="SPO2" src="https://github.com/user-attachments/assets/cf723208-49a4-4826-9f67-dc2ecd4935f3" />
+> <img width="1621" height="406" alt="SPO3" src="https://github.com/user-attachments/assets/e3173250-784d-41d9-ad38-51e7935b664b" />
+
+
+
+
+
+---
+
+## 🚀 How to Reproduce
+
+1. **Prerequisites:** Access to a Databricks workspace with Unity Catalog enabled and a Serverless SQL Warehouse (Free Edition compatible).
+2. **Execute SQL Scripts in Order:** Open the Databricks SQL Editor and run:
+   1. `01_bronze_sales_ingestion.sql`
+   2. `02_silver_star_schema.sql`
+   3. `03_gold_sales_marts.sql`
+   4. `04_semantic_bi_views.sql`
+3. **Build or Connect the Dashboard:** Open **Dashboards** in Databricks, connect `territory_kpi_metrics`, `gold_product_scatter_matrix`, and `vw_bi_rep_manager_scorecard` in the **Data** tab, and configure the counters, bar charts, scatter plot, and scorecard table.
