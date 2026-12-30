@@ -10,12 +10,17 @@ This pipeline models **12 months** of commercial sales performance across **24 p
 
 ```mermaid
 flowchart LR
-    A[(Raw Sales, Product & Quota Logs)] --> B[workspace.sales_bronze<br/>Raw Ingestion + Audit]
-    B --> C[workspace.sales_silver<br/>Star Schema: Fact & 3 Dims]
-    C --> D[workspace.sales_gold<br/>Territory Rollups & Product Matrix]
-    D --> E[workspace.sales_gold.territory_kpi_metrics<br/>Unity Catalog Metric View]
-    E --> F[Databricks AI/BI Dashboard]
+    A[("Raw Sales, Product and Quota Logs")] --> B["workspace.sales_bronze (Raw Ingestion)"]
+    B --> C["workspace.sales_silver (Star Schema)"]
+    C --> D1["workspace.sales_gold.gold_territory_monthly_performance"]
+    C --> D2["workspace.sales_gold.gold_product_scatter_matrix"]
+    D1 --> E["workspace.sales_gold.territory_kpi_metrics (Metric View)"]
+    E --> F1["Databricks AI/BI Dashboard"]
+    D2 --> F1
+    E --> F2["Commercial Sales and Territory Performance Genie"]
+    D2 --> F2
 ```
+
 
 ---
 
