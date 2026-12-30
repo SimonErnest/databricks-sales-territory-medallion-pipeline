@@ -57,12 +57,14 @@ flowchart LR
 
 ---
 
-## 🚀 How to Reproduce
 
-1. **Prerequisites:** Access to a Databricks workspace with Unity Catalog enabled and a Serverless SQL Warehouse (Free Edition compatible).
-2. **Execute SQL Scripts in Order:** Open the Databricks SQL Editor and run:
-   1. `01_bronze_sales_ingestion.sql`
-   2. `02_silver_star_schema.sql`
-   3. `03_gold_sales_marts.sql`
-   4. `04_semantic_bi_views.sql`
-3. **Build or Connect the Dashboard:** Open **Dashboards** in Databricks, connect `territory_kpi_metrics`, `gold_product_scatter_matrix`, and `vw_bi_rep_manager_scorecard` in the **Data** tab, and configure the counters, bar charts, scatter plot, and scorecard table.
+## 🤖 Commercial Sales & Territory Performance Genie
+
+To support natural-language self-service analytics, the **Commercial Sales & Territory Performance Genie** is connected to both **`workspace.sales_gold.territory_kpi_metrics`** (for governed regional, manager, and rep quota queries) and **`workspace.sales_gold.gold_product_scatter_matrix`** (for 24-product quadrant and margin exploration).
+
+> <img width="1050" height="803" alt="GP024" src="https://github.com/user-attachments/assets/444cec49-0a44-4f02-b6f6-74898bdd99d1" />
+<img width="1185" height="422" alt="GP023" src="https://github.com/user-attachments/assets/22d587f5-b201-4d1d-a866-4e68c63fdbde" />
+<img width="785" height="814" alt="GP022" src="https://github.com/user-attachments/assets/5df651e2-7056-4378-8a2b-03d474af083e" />
+<img width="1055" height="803" alt="GP021" src="https://github.com/user-attachments/assets/3003a25b-6eca-4bfe-9bec-fbe237765225" />
+
+
